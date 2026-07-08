@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f172a" />
+<title>Receipt Dashboard · TOY POD</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Mobile top app bar -->
+  <header class="topbar">
+    <div class="topbar-brand"><span class="logo">₹</span><strong>Receipt Dashboard</strong></div>
+    <div class="topbar-actions">
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="1.6" x2="12" y2="4.2"/><line x1="12" y1="19.8" x2="12" y2="22.4"/><line x1="4.2" y1="4.2" x2="6" y2="6"/><line x1="18" y1="18" x2="19.8" y2="19.8"/><line x1="1.6" y1="12" x2="4.2" y2="12"/><line x1="19.8" y1="12" x2="22.4" y2="12"/><line x1="4.2" y1="19.8" x2="6" y2="18"/><line x1="18" y1="6" x2="19.8" y2="4.2"/></g></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="19" height="19"><path fill="currentColor" d="M20.4 14.9c-1.1.4-2.3.6-3.5.6-6 0-10.9-4.9-10.9-10.9 0-1.2.2-2.4.6-3.5C3 2.9.6 6.9.6 11.4c0 6.6 5.4 12 12 12 4.5 0 8.5-2.4 10.4-6.1 0-.2-.4-.5-.6-.4z"/></svg>
+      </button>
+      <button id="filterToggle" class="icon-btn" aria-label="Open filters" aria-expanded="false" aria-controls="filterSheet">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+        <span id="filterDot" class="filter-dot hidden"></span>
+      </button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">₹</span><div><strong>Receipt Dashboard</strong><small>TOY POD · Summary &amp; research</small></div></div>
+    <button id="themeToggleDesktop" class="theme-toggle-desktop">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="1.6" x2="12" y2="4.2"/><line x1="12" y1="19.8" x2="12" y2="22.4"/><line x1="4.2" y1="4.2" x2="6" y2="6"/><line x1="18" y1="18" x2="19.8" y2="19.8"/><line x1="1.6" y1="12" x2="4.2" y2="12"/><line x1="19.8" y1="12" x2="22.4" y2="12"/><line x1="4.2" y1="19.8" x2="6" y2="18"/><line x1="18" y1="6" x2="19.8" y2="4.2"/></g></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20.4 14.9c-1.1.4-2.3.6-3.5.6-6 0-10.9-4.9-10.9-10.9 0-1.2.2-2.4.6-3.5C3 2.9.6 6.9.6 11.4c0 6.6 5.4 12 12 12 4.5 0 8.5-2.4 10.4-6.1 0-.2-.4-.5-.6-.4z"/></svg>
+      <span class="theme-label">Dark mode</span>
+    </button>
+    <nav>
+      <a href="#overview" data-nav="overview" class="active">Overview</a>
+      <a href="#research" data-nav="research">Research Summary</a>
+      <a href="#party" data-nav="party">Party Analysis</a>
+      <a href="#records" data-nav="records">Records</a>
+    </nav>
+    <div class="sheet-box">
+      <p>Quick View</p>
+      <span>Use filters and cards to analyze receipts faster.</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section class="hero" id="overview">
+      <div>
+        <p class="eyebrow">Finance summary</p>
+        <h1>Receipt Dashboard</h1>
+        <p class="hero-sub" id="heroRangeText">Loading data range…</p>
+      </div>
+      <div class="date-range date-range-editor" id="dateRangeBox">
+        <div class="chip-row" id="quickChips">
+          <button type="button" class="chip" data-range="all">All time</button>
+          <button type="button" class="chip" data-range="month">This month</button>
+          <button type="button" class="chip" data-range="lastmonth">Last month</button>
+          <button type="button" class="chip" data-range="year">This year</button>
+        </div>
+        <div class="date-inputs">
+          <label>Month <select id="heroMonthFilter"><option value="">All months</option></select></label>
+          <label>From <input id="heroFromDate" type="date" /></label>
+          <span>→</span>
+          <label>To <input id="heroToDate" type="date" /></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters card" id="filterSheet">
+      <div class="filter-sheet-head">
+        <strong>Filters</strong>
+        <button id="filterClose" class="icon-btn" aria-label="Close filters">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+        </button>
+      </div>
+      <div class="filter-group"><label>Search party / narration</label><input id="searchInput" placeholder="Search anything..." /></div>
+      <div class="filter-group"><label>Party Name</label><select id="partyFilter"><option value="">All parties</option></select></div>
+      <div class="filter-group"><label>To</label><select id="toFilter"><option value="">All receivers</option></select></div>
+      <div class="filter-actions">
+        <button id="resetBtn" class="btn-secondary">Reset</button>
+        <button id="applyFilterBtn" class="btn-primary mobile-only">Show results</button>
+      </div>
+    </section>
+    <div class="filter-backdrop" id="filterBackdrop"></div>
+
+    <section class="kpis">
+      <div class="kpi card"><span>Total Amount</span><strong id="kpiTotal">₹0</strong><small>Filtered receipt value</small></div>
+      <div class="kpi card"><span>Total Entries</span><strong id="kpiCount">0</strong><small>Receipt records</small></div>
+      <div class="kpi card"><span>Unique Parties</span><strong id="kpiParties">0</strong><small>Customer / party count</small></div>
+      <div class="kpi card"><span>Average Receipt</span><strong id="kpiAverage">₹0</strong><small>Average per entry</small></div>
+    </section>
+
+    <section class="grid-two" id="research">
+      <div class="card insight-card">
+        <div class="section-title"><h2>Research Summary</h2><span id="summaryBadge">Auto generated</span></div>
+        <p id="researchText">Loading summary...</p>
+        <div class="insight-list" id="insightList"></div>
+      </div>
+      <div class="card">
+        <div class="section-title clickable-title" id="monthlyTrendOpen"><h2>Monthly Trend</h2><span>Tap to view all</span></div>
+        <div class="chart-wrap">
+          <canvas id="monthChart" height="240"></canvas>
+          <div id="chartTooltip" class="chart-tooltip hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-two" id="party">
+      <div class="card">
+        <div class="section-title clickable-title" id="topPartiesOpen"><h2>Top Parties</h2><span>Tap to view all</span></div>
+        <div id="partyBars" class="bar-list"></div>
+      </div>
+      <div class="card">
+        <div class="section-title clickable-title" id="amountSentOpen"><h2>Amount Sent To</h2><span>Tap to view all</span></div>
+        <div id="toBars" class="bar-list"></div>
+      </div>
+    </section>
+
+    <section class="card" id="records">
+      <div class="section-title records-title">
+        <h2>Receipt Records</h2>
+        <div class="records-tools">
+          <select id="sortSelect" aria-label="Sort records">
+            <option value="date_desc">Newest first</option>
+            <option value="date_asc">Oldest first</option>
+            <option value="amount_desc">Amount: high to low</option>
+            <option value="amount_asc">Amount: low to high</option>
+          </select>
+          <button id="exportBtn" class="btn-secondary btn-small">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+            Export CSV
+          </button>
+        </div>
+      </div>
+      <span id="recordCount" class="record-count">0 records</span>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>Party Name</th><th>Amount</th><th>To</th><th>Narration</th></tr></thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+      </div>
+      <div class="record-cards" id="recordCards"></div>
+      <div class="load-more-wrap">
+        <button id="loadMoreBtn" class="btn-secondary hidden">Load more records</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile bottom tab bar -->
+  <nav class="bottom-tabs" aria-label="Sections">
+    <a href="#overview" data-nav="overview" class="active">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9h14v-9"/></svg>
+      <span>Overview</span>
+    </a>
+    <a href="#research" data-nav="research">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4"/><path d="M12.5 15V7"/><path d="M17 15v-7"/></svg>
+      <span>Research</span>
+    </a>
+    <a href="#party" data-nav="party">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 19c0-3.3 2.9-5.4 6.5-5.4s6.5 2.1 6.5 5.4"/><circle cx="17.5" cy="8.5" r="2.4"/><path d="M15.8 13.9c2.9.3 5.2 2.2 5.2 5.1"/></svg>
+      <span>Parties</span>
+    </a>
+    <a href="#records" data-nav="records">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="17" y2="13"/><line x1="7" y1="17" x2="13" y2="17"/></svg>
+      <span>Records</span>
+    </a>
+  </nav>
+
+  <div id="dataModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow modal-eyebrow" id="modalEyebrow">Details</p>
+          <h2 id="modalTitle">Full Data</h2>
+          <p id="modalSub" class="modal-sub">Showing full filtered data.</p>
+        </div>
+        <button class="modal-close" id="modalClose" aria-label="Close popup">×</button>
+      </div>
+      <div class="modal-tools">
+        <input id="modalSearch" placeholder="Search inside popup..." />
+        <span id="modalCount">0 rows</span>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
